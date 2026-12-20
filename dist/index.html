@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATLAS SHIFT 2.0 - داشبورد</title>
+  <script type="module" crossorigin src="/assets/index-DcMAPm75.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BWuxaNDX.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading state -->
+        <div id="loading" style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+            <div>در حال بارگذاری...</div>
+        </div>
+
+        <!-- Main app container - hidden until ready -->
+        <div id="main-app" style="display: none;">
+            <header class="app-header">
+                <h1>ATLAS SHIFT 2.0</h1>
+                <nav class="main-nav">
+                    <button class="nav-btn active" data-view="dashboard">داشبورد</button>
+                    <button class="nav-btn" data-view="employees">کارکنان</button>
+                    <button class="nav-btn" data-view="missions">مأموریت‌ها</button>
+                    <button class="nav-btn" data-view="leaves">مرخصی‌ها</button>
+                    <button class="nav-btn" data-view="vehicles">خودروها</button>
+                    <button class="nav-btn" data-view="gas_detectors">گازسنج‌ها</button>
+                    <button class="nav-btn" data-view="notes">یادداشت‌ها</button>
+                </nav>
+            </header>
+
+            <main class="app-main">
+                <section id="dashboard-view" class="view-section">
+                    <h2>داشبورد</h2>
+                    <div id="dashboard-content">
+                        <p class="placeholder-text">منو را انتخاب کنید...</p>
+                    </div>
+                </section>
+
+                <section id="employees-view" class="view-section" style="display: none;">
+                    <h2>کارکنان</h2>
+                    <div id="employees-content">
+                        <div class="toolbar">
+                            <input type="text" id="employee-search" placeholder="جستجو...">
+                            <button id="add-employee-btn">+ افزودن کارمند</button>
+                        </div>
+                        <table id="employees-table">
+                            <thead>
+                                <tr>
+                                    <th>کد پرسنلی</th>
+                                    <th>نام</th>
+                                    <th>نام خانوادگی</th>
+                                    <th>شماره موبایل</th>
+                                    <th>عنوان شغلی</th>
+                                    <th>نوع اشتغال</th>
+                                    <th>وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employees-tbody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Employee form modal -->
+    <div id="employee-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>افزودن/ویرایش کارمند</h3>
+            <form id="employee-form">
+                <div class="form-row">
+                    <label>کد پرسنلی:</label>
+                    <input type="text" name="personnel_number" required>
+                </div>
+                <div class="form-row">
+                    <label>نام:</label>
+                    <input type="text" name="first_name" required>
+                </div>
+                <div class="form-row">
+                    <label>نام خانوادگی:</label>
+                    <input type="text" name="last_name" required>
+                </div>
+                <div class="form-row">
+                    <label>شماره موبایل:</label>
+                    <input type="tel" name="mobile">
+                </div>
+                <div class="form-row">
+                    <label>عنوان شغلی:</label>
+                    <input type="text" name="job_title">
+                </div>
+                <div class="form-row">
+                    <label>نوع اشتغال:</label>
+                    <select name="employment_type">
+                        <option value="shift_work">شیفتی</option>
+                        <option value="day_work">روزکار</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-employee">لغو</button>
+                    <button type="submit">ذخیره</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
